@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Товарка Pro — Прибыльный бизнес на товарке</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6C3CE1;
+            --primary-dark: #4F2DB8;
+            --accent: #FF6B35;
+            --accent-hover: #E85A2A;
+            --dark: #0F0B1E;
+            --gray: #6B6B7B;
+            --light: #F7F5FF;
+            --white: #FFFFFF;
+            --success: #00C853;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            background: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(108, 60, 225, 0.1);
+            padding: 16px 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        nav {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--gray);
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 15px;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 20px rgba(108, 60, 225, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(108, 60, 225, 0.5);
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent), #FF8F5E);
+            color: white;
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.35);
+        }
+
+        .btn-accent:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 107, 53, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-lg {
+            padding: 18px 36px;
+            font-size: 17px;
+            border-radius: 14px;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(180deg, var(--light) 0%, var(--white) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(108, 60, 225, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-30px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: rgba(108, 60, 225, 0.1);
+            color: var(--primary);
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 24px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(108, 60, 225, 0.3); }
+            50% { box-shadow: 0 0 0 12px rgba(108, 60, 225, 0); }
+        }
+
+        .badge .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 .gradient {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--gray);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat .number {
+            font-size: 42px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-stat .label {
+            font-size: 14px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        /* Features */
+        .features {
+            padding: 100px 0;
+            background: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .section-header .tag {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(255, 107, 53, 0.1);
+            color: var(--accent);
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .section-header h2 {
+            font-size: 44px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+
+        .section-header p {
+            font-size: 18px;
+            color: var(--gray);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: var(--light);
+            border-radius: 24px;
+            padding: 40px 32px;
+            transition: all 0.4s;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(108, 60, 225, 0.15);
+            border-color: rgba(108, 60, 225, 0.2);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            box-shadow: 0 8px 24px rgba(108, 60, 225, 0.3);
+        }
+
+        .feature-card:nth-child(2) .feature-icon {
+            background: linear-gradient(135deg, var(--accent), #FF8F5E);
+            box-shadow: 0 8px 24px rgba(255, 107, 53, 0.3);
+        }
+
+        .feature-card:nth-child(3) .feature-icon {
+            background: linear-gradient(135deg, #00C853, #69F0AE);
+            box-shadow: 0 8px 24px rgba(0, 200, 83, 0.3);
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* Products */
+        .products {
+            padding: 100px 0;
+            background: linear-gradient(180deg, var(--white) 0%, var(--light) 100%);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            transition: all 0.4s;
+            border: 1px solid rgba(108, 60, 225, 0.08);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(108, 60, 225, 0.15);
+        }
+
+        .product-image {
+            height: 240px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:nth-child(2) .product-image {
+            background: linear-gradient(135deg, var(--accent), #FF8F5E);
+        }
+
+        .product-card:nth-child(3) .product-image {
+            background: linear-gradient(135deg, #00C853, #69F0AE);
+        }
+
+        .product-image::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.1) 50%, transparent 60%);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            padding: 6px 14px;
+            background: white;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary);
+            z-index: 1;
+        }
+
+        .product-badge.hot {
+            background: var(--accent);
+            color: white;
+        }
+
+        .product-body {
+            padding: 28px;
+        }
+
+        .product-body h3 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .product-body .desc {
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(108, 60, 225, 0.08);
+        }
+
+        .product-price {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .product-price small {
+            font-size: 14px;
+            color: var(--gray);
+            font-weight: 500;
+            text-decoration: line-through;
+            margin-left: 8px;
+        }
+
+        /* Steps */
+        .steps {
+            padding: 100px 0;
+            background: var(--white);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            position: relative;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 40px 24px;
+            position: relative;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            font-size: 32px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            box-shadow: 0 8px 24px rgba(108, 60, 225, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-card:nth-child(2) .step-number {
+            background: linear-gradient(135deg, var(--accent), #FF8F5E);
+            box-shadow: 0 8px 24px rgba(255, 107, 53, 0.3);
+        }
+
+        .step-card:nth-child(3) .step-number {
+            background: linear-gradient(135deg, #00C853, #69F0AE);
+            box-shadow: 0 8px 24px rgba(0, 200, 83, 0.3);
+        }
+
+        .step-card:nth-child(4) .step-number {
+            background: linear-gradient(135deg, #FFD600, #FFEA00);
+            box-shadow: 0 8px 24px rgba(255, 214, 0, 0.3);
+            color: var(--dark);
+        }
+
+        .step-card h3 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .step-card p {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* CTA */
+        .cta {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .cta::after {
+            content: '';
+            position: absolute;
+            bottom: -150px;
+            left: -150px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            font-size: 48px;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .cta p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 36px;
+        }
+
+        .cta-form {
+            display: flex;
+            gap: 12px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .cta-form input {
+            flex: 1;
+            padding: 18px 24px;
+            border-radius: 14px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .cta-form input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .cta-form input:focus {
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 0 30px;
+            background: var(--dark);
+            color: white;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            margin-top: 16px;
+            max-width: 280px;
+        }
+
+        .footer-col h4 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-col a {
+            display: block;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 12px;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .footer-bottom .socials {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-bottom .socials a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .footer-bottom .socials a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .features-grid,
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 40px;
+            }
+            .hero p {
+                font-size: 17px;
+            }
+            .section-header h2 {
+                font-size: 32px;
+            }
+            .features-grid,
+            .products-grid,
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+            .cta h2 {
+                font-size: 32px;
+            }
+            .cta-form {
+                flex-direction: column;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .hero-stats {
+                gap: 30px;
+            }
+            .hero-stat .number {
+                font-size: 32px;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <div class="logo">
+                    <div class="logo-icon">🚀</div>
+                    Товарка<span>Pro</span>
+                </div>
+                <nav>
+                    <a href="#features">Возможности</a>
+                    <a href="#products">Товары</a>
+                    <a href="#steps">Как это работает</a>
+                    <a href="#cta" class="btn btn-primary" style="padding: 10px 22px; font-size: 14px;">Начать</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="badge">
+                    <span class="dot"></span>
+                    Более 2 500 клиентов уже с нами
+                </div>
+                <h1>Зарабатывай на <span class="gradient">товарке</span> от 100 000 ₽ в месяц</h1>
+                <p>Готовые связки, проверенные товары и пошаговая система запуска. Начни получать прибыль уже через 7 дней.</p>
+                <div class="hero-buttons">
+                    <a href="#cta" class="btn btn-accent btn-lg">Получить доступ →</a>
+                    <a href="#products" class="btn btn-outline btn-lg">Смотреть товары</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="number">2 500+</div>
+                        <div class="label">Довольных клиентов</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="number">150+</div>
+                        <div class="label">Проверенных товаров</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="number">98%</div>
+                        <div class="label">Выходят в плюс</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header fade-up">
+                <span class="tag">Возможности</span>
+                <h2>Всё для прибыльной<br>работы на товарке</h2>
+                <p>Мы даём не просто товары — мы даём систему, которая приносит деньги</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-up">
+                    <div class="feature-icon">📦</div>
+                    <h3>Проверенные товары</h3>
+                    <p>База из 150+ товаров с подтверждённой маржой от 300%. Каждый товар протестирован нашими специалистами.</p>
+                </div>
+                <div class="feature-card fade-up">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Готовые связки</h3>
+                    <p>Получи готовые рекламные связки с креативами, текстами и настройками. Просто запускай и получай заявки.</p>
+                </div>
+                <div class="feature-card fade-up">
+                    <div class="feature-icon">📈</div>
+                    <h3>Пошаговая система</h3>
+                    <p>От регистрации до первых продаж — 7 дней. Пошаговые видеоуроки, шаблоны и поддержка на каждом этапе.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-header fade-up">
+                <span class="tag">Товары</span>
+                <h2>Популярные товары<br>этого месяца</h2>
+                <p>Топовые позиции с максимальной маржинальностью</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card fade-up">
+                    <div class="product-image">
+                        <span class="product-badge hot">🔥 Хит продаж</span>
+                        🎧
+                    </div>
+                    <div class="product-body">
+                        <h3>Беспроводные наушники TWS</h3>
+                        <p class="desc">Топовый товар с маржой 400%. Продаётся стабильно каждый день. Готовые креативы в комплекте.</p>
+                        <div class="product-footer">
+                            <div class="product-price">1 490 ₽ <small>4 990 ₽</small></div>
+                            <a href="#cta" class="btn btn-primary" style="padding: 10px 20px; font-size: 13px;">Купить</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card fade-up">
+                    <div class="product-image">
+                        <span class="product-badge">⭐ Новинка</span>
+                        ⌚
+                    </div>
+                    <div class="product-body">
+                        <h3>Умные часы Smart Watch</h3>
+                        <p class="desc">Смарт-часы с огромным спросом. Маржа 350%. Идеально для запуска с нуля.</p>
+                        <div class="product-footer">
+                            <div class="product-price">2 190 ₽ <small>6 990 ₽</small></div>
+                            <a href="#cta" class="btn btn-primary" style="padding: 10px 20px; font-size: 13px;">Купить</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card fade-up">
+                    <div class="product-image">
+                        <span class="product-badge hot">🔥 Тренд</span>
+                        💡
+                    </div>
+                    <div class="product-body">
+                        <h3>Умная лампа RGB</h3>
+                        <p class="desc">Товар с вирусным потенциалом. Маржа 500%. Отлично заходит через Reels и TikTok.</p>
+                        <div class="product-footer">
+                            <div class="product-price">890 ₽ <small>3 490 ₽</small></div>
+                            <a href="#cta" class="btn btn-primary" style="padding: 10px 20px; font-size: 13px;">Купить</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="steps" id="steps">
+        <div class="container">
+            <div class="section-header fade-up">
+                <span class="tag">Как это работает</span>
+                <h2>Запусти за 4 простых шага</h2>
+                <p>Никакого опыта не требуется — мы ведём тебя за руку</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card fade-up">
+                    <div class="step-number">1</div>
+                    <h3>Регистрация</h3>
+                    <p>Оставь заявку и получи доступ в личный кабинет с товарами и материалами</p>
+                </div>
+                <div class="step-card fade-up">
+                    <div class="step-number">2</div>
+                    <h3>Выбор товара</h3>
+                    <p>Выбери товар из базы проверенных позиций с готовыми связками</p>
+                </div>
+                <div class="step-card fade-up">
+                    <div class="step-number">3</div>
+                    <h3>Запуск рекламы</h3>
+                    <p>Используй готовые креативы и настройки для запуска трафика</p>
+                </div>
+                <div class="step-card fade-up">
+                    <div class="step-number">4</div>
+                    <h3>Получай прибыль</h3>
+                    <p>Обрабатывай заявки и зарабатывай с каждой продажи</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="cta">
+        <div class="container">
+            <div class="cta-content fade-up">
+                <h2>Начни зарабатывать<br>уже сегодня</h2>
+                <p>Оставь заявку и получи бесплатный доступ к базе товаров и гайду по запуску</p>
+                <form class="cta-form" onsubmit="event.preventDefault(); alert('Заявка отправлена! Мы свяжемся с вами.');">
+                    <input type="text" placeholder="Ваше имя" required>
+                    <input type="tel" placeholder="Ваш телефон" required>
+                    <button type="submit" class="btn btn-accent">Получить доступ</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo" style="color: white;">
+                        <div class="logo-icon">🚀</div>
+                        Товарка<span style="color: var(--accent);">Pro</span>
+                    </div>
+                    <p>Помогаем запускать прибыльный бизнес на товарке с нуля. Проверенные товары, готовые связки и поддержка.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <a href="#features">Возможности</a>
+                    <a href="#products">Товары</a>
+                    <a href="#steps">Как это работает</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Помощь</h4>
+                    <a href="#">FAQ</a>
+                    <a href="#">Поддержка</a>
+                    <a href="#">Документация</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <a href="mailto:info@tovarka.pro">info@tovarka.pro</a>
+                    <a href="tel:+78001234567">+7 (800) 123-45-67</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2024 ТоваркаPro. Все права защищены.</span>
+                <div class="socials">
+                    <a href="#">TG</a>
+                    <a href="#">VK</a>
+                    <a href="#">YT</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.08)';
+            }
